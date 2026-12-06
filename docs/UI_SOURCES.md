@@ -1,0 +1,12 @@
+# UI source review
+
+Reviewed 2026-12-05. The sources below informed the original interface and remain references for the Next.js and Tailwind CSS migration. Preserve semantic HTML, native disclosures and the focused React estimator while porting the layout. No catalog code, textures, templates or commercial components were imported.
+
+| Source reviewed | License evidence | Decision |
+|---|---|---|
+| [FeralUI](https://feralui.dev/) and [PullCord catalog entry](https://componenthunt.dev/lands/feralui) | The [independent index](https://index.chele.bi/r/feral-ui/) identifies PullCord as one of several MIT packages. The official site could not be loaded from either the workspace or web reader, so the package license and version were not independently verified. | Use a short CSS pressed state inspired by the physical feedback. No rope, animation library or source code. |
+| [Lightswind Card](https://lightswind.com/components/card) | [Lightswind license, v3.2.4](https://www.lightswind.com/license) describes the free MIT offering and separate restrictions. | Use the title, price and supporting-copy hierarchy as a composition reference. Build four original semantic pricing cards. |
+| [ThreeUI recent catalog](https://threeui.com/browse?sort=recent#), including Cross Beam | [ThreeUI Community license](https://github.com/MengTo/threeui/blob/main/LICENSE) covers the community repository. The reviewed catalog effect includes variants and its entitlement was not relied on. | Use a static overlay on the actual garage photo. Three.js and WebGL add runtime work without improving directions or rate information. |
+| [21st landing page gallery](https://21st.dev/community/components/explore/landing-page-components) and [shadcn card-based accordion](https://21st.dev/%40shadcn/components/accordion/card-based) | The accordion entry reports MIT and lists Radix and Lucide as its dependencies. No umbrella license was assumed for the other entries. | Use a compact question list with native `details` and `summary`. Use original header, hero, gallery, and footer layouts. |
+
+Lucide React is pinned in the manifest. The website uses its static icon components. The pinned package’s ISC and MIT notices are included in `public/licenses/lucide.txt`. See [Lucide license](https://lucide.dev/license). The brand vectors are owner-supplied. The site's WOFF2 files are Latin subsets of system Lato Regular and Heavy, with the derived family renamed Superior Parking Sans. The original font attribution and SIL OFL 1.1 text are shipped in `public/fonts/OFL-Lato.txt`.

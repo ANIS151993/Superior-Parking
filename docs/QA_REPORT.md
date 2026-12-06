@@ -1,0 +1,71 @@
+# QA report
+
+2026-12-05, local workspace. The results below document the existing Astro implementation. The owner has since selected Next.js, TypeScript and Tailwind CSS for the web migration, React Native for native apps, and Chart.js for charts. The source migration is complete. Results for the new export are recorded below. Production-pinned build verification, browser QA and deployment remain pending.
+
+## Observed results for the Astro baseline
+
+| Check | Exit | Result |
+|---|---:|---|
+| Lockfile generation, online / offline | 1 / 1 | Registry DNS failed with `EAI_AGAIN`. Offline cache lacked Astro package metadata, starting with `@astrojs/check` (`ENOTCACHED`). No lockfile was generated. |
+| `npm ci` | 1 | npm requires a lockfile (`EUSAGE`). |
+| `npm run check`, `npm run lint`, `npm test`, `npm run build` | 127 each | Required dependency binaries unavailable. |
+| `npm run dev`, `npm run preview` | 127 each | Astro unavailable. No rendered site could be served. |
+| `npm run test:e2e` | 1 | `@playwright/test` unresolved. Independently, cached Chromium could not launch under the workspace sandbox (`sandbox_host_linux.cc`, operation not permitted). |
+| `npm run check:assets` | 1 | `dist` unavailable. |
+| `node scripts/check-assets.mjs --source-only` | 0 | 13 source and public files passed size, privacy-path, metadata marker and SVG checks where applicable. |
+| `node tests/build-output.test.mjs` | 0 | Two repeatable tests passed for CSP hash generation and the sitemap alias. They cover browser newline normalization and distinguish script `src` from `data-src`. Built pages and browser enforcement remain pending. |
+| Online dependency audit | 1 | `npm audit` requires a lockfile (`ENOLOCK`). |
+| Offline Lighthouse command | 1 | Package not in npm cache. |
+| Source-only TypeScript checks with cached TypeScript 5.9.3 | 0 | Strict type check of business data and shared logic passed. Independently syntax-parsed 25 source templates and modules, including browser script blocks. Astro-specific type/compile checks remain pending. |
+| Unit assertions using cached TypeScript transpilation and Node 22.13.1 test API | 0 | All 11 pricing, link and configuration cases passed. Vitest remains unverified. |
+| `git init -b main` | nonzero | Workspace `.git` is read-only. Git reports no repository. No staged files or commit. |
+| Initial staging preflight in a disposable local copy | 0 | Staged the 63 site and documentation files. Git ignored private-directory and dotenv placeholders. Fixed whitespace in the font notice and confirmed the staged diff check passed. A targeted credential-pattern scan found no matches. No commit was created. |
+| `git ls-remote` | 128 | GitHub DNS unavailable from shell. Connector metadata reports private repository, size 0 and default branch `main`. GitHub CLI unavailable. |
+
+Reviewed owner artwork and photos as local contact sheets and verified the video container metadata. Browser screenshots, zoom, touch, screen-reader checks, browser contrast, axe, both engines, loaded media, site security, and Lighthouse metrics remain pending. No metrics or page screenshots were captured. The browser suite covers all routes, 404, key actions, metadata, overflow at 360/390/768/1024/1440 pixels, keyboard/reduced motion, JavaScript-disabled core navigation, axe, CSP and the estimator.
+
+## Release gates for the Next.js export
+
+1. In a workspace with registry access, a browser runner and writable Git metadata, migrate the site, install the Node LTS patch supported by the selected Next.js version and pin it consistently. Run the checks in the architecture spec against `out/`, including verification of the actual exported CSP, sitemap and 404. Confirm all dependency versions/licenses, review the lockfile and dependency audit, check browser screenshots, and measure Lighthouse mobile performance, accessibility, best practices and SEO. Manually inspect screen-reader announcements, 200% zoom and touch behavior.
+2. Inspect the initial staged diff for secrets/owner material and confirm remote history before preparing a commit. Use browser-based GitHub authorization only as needed.
+3. Get approval for the first push, connect Cloudflare Pages through Git, and verify a preview's status codes, responsive assets, links, CSP, canonical, sitemap and index controls. Review visible business facts and the privacy draft with the owner.
+4. Confirm hours and days, the vehicle entrance, lunch window and evening charging terms, email monitoring and photo rights. Get production approval before any production push, merge or DNS change. Verify HTTPS, DNS, redirects and live pages once authorized.
+
+On the continuation, npm, Node download and GitHub DNS lookups still failed. Both cached Chromium variants failed directly on denied socket operations. The workspace Git mount remained read-only. No preview URL, commit SHA, production deployment or DNS change exists from this session.
+
+Added the owner's copyright link to the shared footer and README. Verified both destinations at source and added a browser assertion for all six navigable routes. Browser execution is still pending.
+
+GitHub connector access was reconfirmed. The local credential document was excluded in Git ignore rules and in the deployment asset path check. Verified the ignore rule in a disposable Git repository without copying the credential document. The token was not used for authentication. Shell access to GitHub and npm remains blocked by DNS, and the project Git directory remains read-only.
+
+The offline source review rendered seven temporary HTML fixtures from the Astro templates using cached TypeScript and React. Checked one main landmark and H1 per route, unique titles, 181 link references, 21 local image references and the owner copyright target on all seven routes. Inspected a desktop PDF sample in WeasyPrint and made the photo, overlay and hero text stacking order explicit. The print renderer has incomplete support for this site's CSS, so the sample is not a browser QA result. The Astro build still exits 127 because Astro is unavailable in the workspace.
+
+Cloudflare setup attempt, 2026-12-06 03:16 UTC. The supplied log reports a failure at repository checkout/root resolution, before the build command ran. The GitHub connector confirmed that `main` points to the starter README commit `b7c1cdf` and the repo currently reports public visibility. The Next.js application and its root package manifest have not been pushed. For the intended deployment, leave the Pages root setting blank and use `out` only for the build output directory.
+
+## Next.js migration verification
+
+| Check | Result |
+|---|---|
+| Offline Next.js build in an isolated copy | Cached Next.js 16.2.4 compiled, type-checked, generated all static routes and wrote `out/`. The isolated copy used cached Sharp 0.34.5 and Node 25.6.1. These versions served local verification only. |
+| Compiled HTML and sitemap | Verified canonical links, distinct page titles, landmarks, all six sitemap URLs, robots file, copyright links and custom 404 noindex. |
+| Assets and CSP | Checked 161 source, public and exported assets, including responsive image references. The initial combined CSP exceeded Pages’ header line limit. Each HTML document now carries a meta policy with its own hashes, while Pages serves frame protection in the HTTP header. The finalization tests passed. |
+| Pricing and business assertions | All 11 assertions passed in the offline Node harness. Vitest itself still needs an install. |
+| Production-pinned installation and build | Manifest pins Next.js 16.5.0, Sharp 0.35.5 and Node 22.23.4. npm registry DNS blocked lockfile creation and dependency installation. `npm ci` requires the missing lockfile. Production build, lint and dependency audit remain pending. |
+| Serving and browser QA | The local preview received `listen EPERM` on loopback, and the cached browser runner has a sandbox restriction. HTTP status, interaction, accessibility, Lighthouse and CSP enforcement in a browser remain pending. |
+
+No website commit was pushed and no deployment or DNS change was requested. The previous Astro source files were retained in a temporary local migration backup outside the project tree.
+
+Continuation checks passed for ESLint in an isolated copy with cached dependencies, the two build-output tests and the static preview fixture. The preview request handler served nine real export paths in process, covering six pages, robots, sitemap and the 404 fallback. The fixture also verified slash redirects preserve query strings and that malformed or out-of-root paths are rejected. A disposable Git index checked 70 source and documentation files with no whitespace errors and verified private-file ignore rules. The project still has no lockfile because npm DNS fails, and its Git metadata remains read-only. Browser, listening HTTP server and production-pinned dependency checks remain pending.
+
+The owner confirmed `npm ping` returned PONG in their desktop WSL terminal in the project directory. The managed Codex shell separately returned `EAI_AGAIN` for npm and GitHub and still saw a read-only project `.git`. Running dependency installation in the owner terminal is the available path to generating the shared lockfile and testing the pinned build.
+
+The owner successfully activated Node 22.23.4. The host npm 10.9.9 log shows the known Arborist `loadPeerSet` null `edgesOut` crash during lockfile resolution. The repository now pins npm 11.9.0, and CI invokes it for clean installs. A managed-shell offline retry with npm 11.9.0 failed because required registry metadata was absent from the accessible cache. Host retry with npm 11.9.0 and the production build remain pending.
+
+The host generated a lockfile and completed a clean install with npm 11.9.0. Next.js 16.5.0 compiled, then type checking found a missing browser-injected axe type. The optional runtime declaration fixed it. With the installed dependency set, `npm run check`, ESLint, 11 Vitest cases and both standalone QA test files passed under Node 22.23.4. The Next.js config now also scopes output tracing to the project root.
+
+The host audit reported 10 findings. Updated the manifest to PostCSS 8.5.34, Vitest 4.1.12 and a scoped minimatch 11.0.8 override for the TypeScript lint parser. Regenerating the lockfile and checking the new audit require the networked host terminal. A managed-shell build retry failed because Next.js's captured TypeScript configuration subprocess returned empty output, although direct TypeScript checks and the owner's compilation worked. The final pinned build, updated audit and asset check are pending.
+
+The owner verified the pinned build in the networked WSL terminal using Node 22.23.4, Next.js 16.5.0 and Vitest 4.1.12. Type checking, lint, 11 unit assertions, three Node tests, the static export and the 134-asset scan passed. Independently rechecked the generated HTML metadata, copyright, 404 and sitemap in this workspace. The renewed audit reported one underlying low-severity advisory on minimatch 11.0.8, propagated across seven lint-tree entries. Updated the scoped override to the vendor’s patched 11.0.10 release. The final lockfile refresh, audit and browser suite remain pending.
+
+The next WSL dependency install reported zero vulnerabilities, and lint passed with minimatch 11.0.10. The first full Playwright run passed 20 of 34 checks across Chromium and Firefox. Its 12 axe checks were blocked when the test attempted inline script injection under the site CSP, and two estimator tests used a text-label selector even though both browser snapshots exposed a combobox named Rate. Changed the test to serve axe through an intercepted same-origin script request and query the estimator by its combobox role and accessible name. Production markup and policy were not changed. Reviewed the Chromium desktop and mobile screenshots from the first run. TypeScript, ESLint and the 134-asset scan passed after the test changes. The updated browser suite remains pending.
+
+Final local browser rerun in the owner's WSL terminal passed all 34 Playwright tests across Chromium and Firefox (1.5 minutes). Axe, responsive overflow, keyboard, no-JavaScript navigation, estimator, copy-address, 404, discovery files and CSP checks passed. The final `npm audit` reported zero vulnerabilities. Independently rechecked the 134-asset export and verified minimatch 11.0.10 in the lockfile. GitHub `main` still points to starter README commit `b7c1cdf`, and the repository reports public visibility. The managed workspace still cannot write Git metadata. No website push, preview deployment or DNS change has been made. Manual assistive-technology checks, Lighthouse measurements and owner launch sign-off remain pending.
