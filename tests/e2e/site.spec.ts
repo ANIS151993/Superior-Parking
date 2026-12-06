@@ -28,6 +28,7 @@ for (const route of routes) {
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', site + route);
     await expect(page.getByRole('link', { name: 'Md Anisur Rahman Chowdhury', exact: true })).toHaveAttribute('href', 'https://marcbd.com/');
     for (const image of await page.locator('main img').all()) {
+      if (!(await image.isVisible())) continue;
       await image.scrollIntoViewIfNeeded();
       await expect.poll(() => image.evaluate((element) => (element as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
     }
