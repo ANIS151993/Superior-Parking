@@ -139,3 +139,48 @@ test('copy address reports success or provides a fallback', async ({ page }) => 
   await copy.click();
   await expect(page.locator('.copy-status')).toHaveText(/Address copied|Select the address/);
 });
+
+test('garage gallery supports selection, enlarged photos and keyboard navigation', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Explore the garage' }).click();
+  const gallery = page.getByRole('region', { name: 'Explore the garage' });
+  await expect(gallery.getByRole('heading', { name: 'Front of the garage' })).toBeVisible();
+  const next = gallery.getByRole('button', { name: 'Next gallery item' });
+  await next.click();
+  await expect(gallery.getByRole('heading', { name: 'Street view' })).toBeVisible();
+  await next.press('ArrowRight');
+  await expect(gallery.getByRole('heading', { name: 'Upper deck' })).toBeVisible();
+  await gallery.getByRole('button', { name: 'Inside the garage' }).click();
+  const expand = gallery.getByRole('button', { name: 'Enlarge photo' });
+  await expand.click();
+  const dialog = page.getByRole('dialog', { name: 'Inside the garage' });
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole('button', { name: 'Next photo' }).click();
+  await expect(page.getByRole('dialog', { name: 'Front of the garage' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toBeHidden();
+  await expect(expand).toBeFocused();
+});
+
+test('the silent garage walkthrough loads only when selected', async ({ page, request }) => {
+  await page.goto('/location/');
+  const gallery = page.getByRole('region', { name: 'Explore the garage' });
+  await expect(gallery.locator('video')).toHaveCount(0);
+  await gallery.getByRole('button', { name: 'Garage walkthrough' }).click();
+  const player = gallery.locator('video');
+  await expect(player).toBeVisible();
+  await expect(player).toHaveAttribute('controls', '');
+  await expect(player).toHaveAttribute('preload', 'none');
+  expect(await player.evaluate((element: HTMLVideoElement) => element.autoplay)).toBe(false);
+  await expect(player.locator('source[type="video/webm"]')).toHaveAttribute('src', '/walkthrough/garage-walkthrough.webm');
+  const media = await request.get('/walkthrough/garage-walkthrough.mp4');
+  expect(media.status()).toBe(200);
+  expect(media.headers()['content-type']).toContain('video/mp4');
+  expect((await media.body()).subarray(4, 8).toString()).toBe('ftyp');
+  const webm = await request.get('/walkthrough/garage-walkthrough.webm');
+  expect(webm.status()).toBe(200);
+  expect(webm.headers()['content-type']).toContain('video/webm');
+  await gallery.getByRole('button', { name: 'Front of the garage' }).click();
+  await expect(gallery.locator('video')).toHaveCount(0);
+});

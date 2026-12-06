@@ -8,7 +8,7 @@
 - **React Native** for a separate iOS/Android app if the project calls for one. Share portable TypeScript data types and domain logic with the web app. The current launch scope is the public website.
 - **Chart.js** for web charts that have real data and a user-facing purpose. Load it in a Client Component only on pages with a chart and provide a text summary or equivalent accessible table. The launch requirements contain parking rates and examples, with no metrics dataset to chart.
 
-Use Server Components for shared layouts and route content. Keep interactive behavior, such as the rates estimator and copy-address control, in focused Client Components. Pin a supported Node LTS patch in `.nvmrc`, `package.json` and the Pages build environment after verifying it with the selected Next.js release. Commit the npm lockfile.
+Use Server Components for shared layouts and route content. Keep interactive behavior, such as the rates estimator, copy-address control and photo/video gallery, in focused Client Components. Pin a supported Node LTS patch in `.nvmrc`, `package.json` and the Pages build environment after verifying it with the selected Next.js release. Commit the npm lockfile.
 
 The workspace source has been migrated to the Next.js App Router. Verify the static export and QA before the first publication. [Next.js static export](https://nextjs.org/docs/app/guides/static-exports) · [Cloudflare Pages static Next.js guide](https://developers.cloudflare.com/pages/framework-guides/nextjs/deploy-a-static-nextjs-site/)
 

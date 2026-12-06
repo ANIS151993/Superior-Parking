@@ -22,6 +22,7 @@ export async function finalizeOutput(root = 'out') {
       "base-uri 'none'",
       "form-action 'none'",
       "img-src 'self'",
+      "media-src 'self'",
       "font-src 'self'",
       "connect-src 'self'",
       `script-src 'self' ${inlineHashes(html, 'script').join(' ')}`.trim(),

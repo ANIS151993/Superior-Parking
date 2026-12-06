@@ -8,7 +8,7 @@ import { parseArgs } from 'node:util';
 const mime = {
   '.avif': 'image/avif', '.css': 'text/css', '.html': 'text/html; charset=utf-8',
   '.ico': 'image/x-icon', '.js': 'text/javascript', '.json': 'application/json',
-  '.png': 'image/png', '.svg': 'image/svg+xml', '.txt': 'text/plain; charset=utf-8',
+  '.mp4': 'video/mp4', '.webm': 'video/webm', '.png': 'image/png', '.svg': 'image/svg+xml', '.txt': 'text/plain; charset=utf-8',
   '.webp': 'image/webp', '.woff2': 'font/woff2', '.xml': 'application/xml',
 };
 

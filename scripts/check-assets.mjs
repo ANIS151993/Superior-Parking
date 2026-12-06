@@ -46,7 +46,7 @@ if (!sourceOnly) {
     for (const hash of [...inlineHashes(html, 'script'), ...inlineHashes(html, 'style')]) {
       assert(policy.includes(hash), `Missing CSP hash for ${file}`);
     }
-    for (const [, asset] of html.matchAll(/(?:src|href)="(\/(?:_next|brand|fonts|media)\/[^"]+)"/g)) {
+    for (const [, asset] of html.matchAll(/(?:src|href|poster)="(\/(?:_next|brand|fonts|media|walkthrough)\/[^"]+)"/g)) {
       assert(existsSync(join('out', asset)), `Missing asset ${asset} referenced by ${file}`);
     }
     for (const [, entries] of html.matchAll(/\bsrcset="([^"]+)"/gi)) {

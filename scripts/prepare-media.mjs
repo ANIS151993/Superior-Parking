@@ -2,9 +2,10 @@ import { mkdir } from 'node:fs/promises';
 import sharp from 'sharp';
 
 const sizes = {
-  'garage-exterior': [360, 480, 540, 768, 1080, 1440, 1800],
-  'upper-deck': [360, 540, 768],
-  'parking-level': [360, 540, 768],
+  'garage-front': [360, 480, 540, 768, 1080, 1440, 1800],
+  'garage-exterior': [360, 540, 768, 1080],
+  'upper-deck': [360, 540, 768, 1080],
+  'parking-level': [360, 540, 768, 1080],
 };
 
 await mkdir('public/media', { recursive: true });
